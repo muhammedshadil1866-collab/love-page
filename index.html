@@ -1,57 +1,805 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Nadha ❤️</title>
-<style>
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#ff9a9e,#fad0c4);
-display:flex;
-justify-content:center;
-align-items:center;
-min-height:100vh;
-text-align:center;
-padding:20px;
-}
-.card{
-background:white;
-padding:30px;
-border-radius:20px;
-max-width:600px;
-box-shadow:0 10px 30px rgba(0,0,0,.2);
-}
-h1{
-color:#e91e63;
-}
-p{
-font-size:18px;
-line-height:1.6;
-}
-button{
-background:#e91e63;
-color:white;
-border:none;
-padding:12px 24px;
-border-radius:10px;
-font-size:18px;
-cursor:pointer;
-}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>Dear Nadha ❤️</h1>
-<p>
-i know i hurted you and i know u cant trust me again but enikk nee illaand patoola njan ippam vallaand change aayi and ninakk veendi njan pinneym change aayi and ann anne oyvaaki pooyath ente eetavm valiga regret aahn. Aa regret ippalm enikk ind and i cant carry that regret but i wann carry you for my whole life and I LOVE YOUU and i need you anakk msg ayakaand nikkaan patnilla
-</p>
-<h2>Will you give me another chance? 💖</h2>
-<button onclick="alert('I Love You Nadha ❤️')">
-Yes ❤️
-</button>
-</div>
-</body>
-</h
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine? 💖</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for cute romantic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for romantic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+        .font-cute {
+            font-family: 'Pacifico', cursive;
+        }
+        .font-sans-custom {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Floating hearts animation background */
+        @keyframes float-up {
+            0% {
+                transform: translateY(105vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .heart-particle {
+            position: absolute;
+            color: rgba(244, 63, 94, 0.4);
+            pointer-events: none;
+            z-index: 0;
+            animation: float-up linear infinite;
+        }
 
+        /* Pulsing animations */
+        @keyframes heart-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .pulse-heart {
+            animation: heart-pulse 1.5s infinite ease-in-out;
+        }
+
+        /* Glassmorphism custom styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* Envelope opening animations */
+        .envelope-transition {
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="font-sans-custom min-h-screen bg-gradient-to-tr from-rose-100 via-pink-100 to-teal-50 overflow-x-hidden relative flex flex-col items-center justify-center p-4">
+    
+    <!-- Background Hearts Container -->
+    <div id="hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="w-full max-w-lg z-10 relative">
+
+        <!-- ============================================== -->
+        <!-- SCREEN 1: CREATOR MODE (Build your proposal link) -->
+        <!-- ============================================== -->
+        <div id="creator-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl space-y-6 hidden">
+            <div class="text-center">
+                <div class="inline-block p-4 bg-rose-100 text-rose-500 rounded-full mb-3 pulse-heart">
+                    <i class="fa-solid fa-wand-magic-sparkles text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Proposal Webpage Builder 💖</h1>
+                <p class="text-sm text-gray-500 mt-1">Create a customized, interactive surprise link for your crush.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-rose-600 uppercase tracking-wider mb-1">💖 Crush's Name</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-rose-400">
+                            <i class="fa-solid fa-heart"></i>
+                        </span>
+                        <input type="text" id="input-crush-name" placeholder="e.g., Sophia" class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-rose-100 focus:border-rose-400 focus:outline-none transition bg-white/50 text-gray-800 placeholder-gray-400 font-medium">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-rose-600 uppercase tracking-wider mb-1">✨ Your Name</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-rose-400">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="input-sender-name" placeholder="e.g., Alex" class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-rose-100 focus:border-rose-400 focus:outline-none transition bg-white/50 text-gray-800 placeholder-gray-400 font-medium">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-rose-600 uppercase tracking-wider mb-1">
+                        💬 Your WhatsApp Number <span class="text-gray-400 font-normal">(Optional, for instant Yes! confirmation)</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-rose-400">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </span>
+                        <input type="tel" id="input-whatsapp" placeholder="e.g., +1234567890 (include country code)" class="w-full pl-10 pr-4 py-3 rounded-2xl border-2 border-rose-100 focus:border-rose-400 focus:outline-none transition bg-white/50 text-gray-800 placeholder-gray-400 font-medium">
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-1 pl-1">When she clicks 'Yes', she will be able to instantly send a loving reply directly to this number!</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-rose-600 uppercase tracking-wider mb-1">💌 Custom Love Note <span class="text-gray-400 font-normal">(Shown after she says Yes!)</span></label>
+                    <textarea id="input-custom-msg" rows="3" placeholder="I promise to love you, support you, and make you laugh every single day. Let's make endless memories together! 🌹" class="w-full p-4 rounded-2xl border-2 border-rose-100 focus:border-rose-400 focus:outline-none transition bg-white/50 text-gray-800 placeholder-gray-400 font-medium text-sm"></textarea>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button id="btn-generate-link" class="w-full py-4 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-2xl shadow-lg hover:from-rose-600 hover:to-pink-600 hover:-translate-y-0.5 transition active:translate-y-0 duration-200 flex items-center justify-center gap-2 text-base">
+                    <i class="fa-solid fa-link"></i> Create Proposal Link
+                </button>
+            </div>
+
+            <!-- Output Link Area (Hidden initially) -->
+            <div id="output-link-section" class="hidden p-4 bg-rose-50 rounded-2xl border border-rose-100 space-y-3">
+                <span class="block text-xs font-bold text-rose-700 uppercase tracking-wider">🎉 Your Special Proposal Link is Ready!</span>
+                <div class="flex gap-2">
+                    <input type="text" id="output-link-input" readonly class="flex-1 bg-white border border-rose-200 rounded-xl px-3 py-2 text-xs text-rose-800 focus:outline-none font-mono overflow-ellipsis">
+                    <button id="btn-copy-link" class="bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs px-4 py-2 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-copy"></i> Copy Link
+                    </button>
+                </div>
+                <div class="text-center pt-1">
+                    <button id="btn-preview-proposal" class="text-xs text-rose-600 hover:text-rose-800 underline font-semibold">
+                        <i class="fa-solid fa-eye"></i> Try Previewing It Now!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- SCREEN 2: ENVELOPE INTRO (For the Crush) -->
+        <!-- ============================================== -->
+        <div id="envelope-screen" class="flex flex-col items-center justify-center space-y-6 hidden">
+            <!-- Floating Heart Badge -->
+            <div class="text-center animate-bounce duration-1000">
+                <div class="inline-block px-5 py-2 bg-white/80 backdrop-blur border border-rose-200 text-rose-600 font-bold rounded-full shadow-md text-sm">
+                    <i class="fa-solid fa-heart mr-1 text-xs"></i> You received a secret letter!
+                </div>
+            </div>
+
+            <!-- Gorgeous Interactive Envelope Card -->
+            <div id="envelope-card" class="glass-card w-full rounded-3xl p-8 shadow-2xl text-center space-y-6 cursor-pointer transform hover:scale-[1.02] active:scale-95 transition-all duration-300 border-2 border-pink-200">
+                <!-- Seal Icon -->
+                <div class="relative w-32 h-32 mx-auto flex items-center justify-center bg-rose-50 rounded-full border-4 border-dashed border-rose-300">
+                    <div class="absolute inset-0 bg-rose-100/50 rounded-full animate-ping"></div>
+                    <i class="fa-solid fa-envelope-open-text text-5xl text-rose-500 relative z-10"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-romantic text-gray-800 font-extrabold">Dear <span id="env-crush-name" class="text-rose-500 underline decoration-rose-200">Sophia</span>,</h2>
+                    <p class="text-gray-600 text-sm px-4">
+                        Someone special sent you a highly confidential message filled with affection. Will you open it?
+                    </p>
+                </div>
+
+                <!-- Open Envelope Button -->
+                <button id="btn-open-envelope" class="w-full py-4 bg-gradient-to-r from-rose-400 via-pink-500 to-rose-500 text-white font-bold rounded-2xl shadow-xl hover:-translate-y-1 hover:shadow-2xl transition duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-heart-open"></i> Tap to Open 💌
+                </button>
+                
+                <p id="env-sender-badge" class="text-[11px] font-semibold tracking-wider uppercase text-gray-400 hidden">Sent with 💖 from <span id="env-sender-name">Alex</span></p>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- SCREEN 3: THE PROPOSAL CARD (For the Crush) -->
+        <!-- ============================================== -->
+        <div id="proposal-screen" class="glass-card rounded-3xl p-8 shadow-2xl text-center space-y-8 relative overflow-hidden hidden border-2 border-rose-200 min-h-[480px] flex flex-col justify-between">
+            
+            <!-- Love Letter Header Decorative Element -->
+            <div class="flex justify-between items-center opacity-70 border-b border-rose-100 pb-4">
+                <span class="text-xs font-semibold text-rose-600 tracking-wider font-mono">CONFIDENTIAL: LOVE LETTER 💌</span>
+                <i class="fa-solid fa-heart-circle-check text-rose-500 text-lg"></i>
+            </div>
+
+            <!-- Main Interactive Proposal Content -->
+            <div class="my-auto space-y-6">
+                <!-- Gigantic Pulsing Heart Display -->
+                <div class="relative w-28 h-28 mx-auto flex items-center justify-center">
+                    <div class="absolute w-24 h-24 bg-rose-200 rounded-full opacity-40 animate-ping"></div>
+                    <div id="proposal-heart-icon" class="text-6xl text-rose-500 relative z-10 pulse-heart">
+                        ❤️
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h2 class="text-4xl font-romantic font-bold text-gray-800">
+                        Hey <span id="prop-crush-name" class="text-rose-500 font-extrabold underline decoration-rose-200">Sophia</span>...
+                    </h2>
+                    <p class="text-2xl font-romantic font-semibold text-gray-700 px-2 leading-relaxed">
+                        I've fallen completely for you. Will you make me the happiest person and be my girlfriend? 🌹✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dodging / Interactive Proposal Button Area -->
+            <!-- Note: Container needs relative positioning, absolute positioning logic of 'No' button is absolute within screen boundary -->
+            <div id="button-container" class="relative w-full h-24 flex items-center justify-center gap-4 mt-4 select-none">
+                <!-- YES BUTTON (Big, Easy, inviting to tap) -->
+                <button id="btn-yes" class="px-8 py-4 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold rounded-2xl shadow-lg hover:from-rose-600 hover:to-pink-600 hover:scale-110 active:scale-95 transition-transform duration-150 flex items-center gap-2 z-10 text-lg min-w-[120px] justify-center">
+                    Yes! 💖
+                </button>
+
+                <!-- NO BUTTON (Highly evasive) -->
+                <button id="btn-no" class="absolute px-6 py-4 bg-gray-200 text-gray-700 font-bold rounded-2xl shadow-md transition-all duration-200 flex items-center gap-1.5 hover:shadow-lg focus:outline-none text-base min-w-[110px] justify-center" style="left: 60%; transform: translateX(0px);">
+                    No 😢
+                </button>
+            </div>
+
+            <!-- Playful hints helper text below buttons -->
+            <div class="text-xs text-gray-400 mt-2 font-medium italic min-h-[16px]">
+                <span id="proposal-hint">Pick wisely! No option behaves weirdly... 😉</span>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- SCREEN 4: SUCCESS / CELEBRATION (After clicking YES) -->
+        <!-- ============================================== -->
+        <div id="success-screen" class="glass-card rounded-3xl p-8 shadow-2xl text-center space-y-8 hidden border-4 border-emerald-200 relative overflow-hidden">
+            
+            <!-- Confetti floating elements inside glass card -->
+            <div class="absolute inset-0 bg-gradient-to-b from-emerald-50/20 via-rose-50/20 to-pink-50/30 opacity-70 pointer-events-none"></div>
+
+            <div class="space-y-6 relative z-10">
+                <!-- Cute SVG Happy Heart Dance -->
+                <div class="w-32 h-32 mx-auto bg-rose-50 rounded-full flex items-center justify-center relative shadow-inner">
+                    <div class="absolute inset-0 rounded-full border-4 border-rose-300 animate-pulse"></div>
+                    <!-- Happy dancing hearts emoji icon -->
+                    <span class="text-7xl pulse-heart">🥰</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h2 class="text-4xl font-romantic font-extrabold text-rose-600">
+                        OH MY GOD, YES! 🎉✨
+                    </h2>
+                    <p class="text-gray-500 font-medium text-xs uppercase tracking-widest">
+                        We are officially together now! 💖
+                    </p>
+                    <p id="prop-sender-signoff" class="text-lg font-romantic font-semibold text-gray-700 leading-relaxed max-w-sm mx-auto px-4 bg-white/60 py-3 rounded-2xl border border-rose-100 shadow-sm">
+                        <!-- Custom Love Note injection point -->
+                    </p>
+                </div>
+
+                <!-- Custom Sound Control (Music Playback Indicator) -->
+                <div id="audio-visualizer" class="hidden flex items-center justify-center gap-1.5 text-rose-500 text-xs py-1">
+                    <i class="fa-solid fa-music animate-pulse"></i>
+                    <span class="font-semibold">Playing a romantic chord loop...</span>
+                </div>
+
+                <!-- Direct Call To Action Option to contact sender on Whatsapp -->
+                <div class="pt-4 space-y-3">
+                    <a id="btn-whatsapp-confirm" href="#" target="_blank" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-extrabold rounded-2xl shadow-lg hover:-translate-y-0.5 transition active:translate-y-0 duration-200 flex items-center justify-center gap-2.5 text-base">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        Send Him My Answer! 💬
+                    </a>
+                    
+                    <button id="btn-restart-app" class="text-xs text-gray-400 hover:text-rose-500 hover:underline transition">
+                        <i class="fa-solid fa-redo-alt mr-1"></i> Create Your Own Proposal Webpage
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- UI Custom Messages/Alerts Container (Custom alert box fallback instead of window.alert) -->
+    <div id="custom-alert" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900/90 backdrop-blur text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 text-sm font-semibold border border-white/10 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-4">
+        <i id="alert-icon" class="fa-solid fa-info-circle text-rose-400"></i>
+        <span id="alert-text">Message copied successfully!</span>
+    </div>
+
+    <script>
+        // CONFIG & STATE CONSTANTS
+        const RANDOM_NO_TEXTS = [
+            "No 😢",
+            "Are you sure? 💔",
+            "Try again! 😜",
+            "Nice try! 🌸",
+            "Error 404: Option Not Found!",
+            "Access Denied! ❌",
+            "Wrong button! 👉👈",
+            "Maybe yes instead? 🥰",
+            "Don't do this to me! 🥺",
+            "Is that your final answer? 🤔",
+            "Try tapping me! 🤫"
+        ];
+
+        // Core HTML Element Selections
+        const heartsContainer = document.getElementById('hearts-container');
+        const customAlert = document.getElementById('custom-alert');
+        const alertText = document.getElementById('alert-text');
+        const alertIcon = document.getElementById('alert-icon');
+        
+        // Screens
+        const creatorScreen = document.getElementById('creator-screen');
+        const envelopeScreen = document.getElementById('envelope-screen');
+        const proposalScreen = document.getElementById('proposal-screen');
+        const successScreen = document.getElementById('success-screen');
+
+        // Inputs
+        const inputCrushName = document.getElementById('input-crush-name');
+        const inputSenderName = document.getElementById('input-sender-name');
+        const inputWhatsapp = document.getElementById('input-whatsapp');
+        const inputCustomMsg = document.getElementById('input-custom-msg');
+
+        // Buttons & Output Elements
+        const btnGenerateLink = document.getElementById('btn-generate-link');
+        const outputLinkSection = document.getElementById('output-link-section');
+        const outputLinkInput = document.getElementById('output-link-input');
+        const btnCopyLink = document.getElementById('btn-copy-link');
+        const btnPreviewProposal = document.getElementById('btn-preview-proposal');
+
+        const envCrushName = document.getElementById('env-crush-name');
+        const envSenderName = document.getElementById('env-sender-name');
+        const envSenderBadge = document.getElementById('env-sender-badge');
+        const btnOpenEnvelope = document.getElementById('btn-open-envelope');
+        const envelopeCard = document.getElementById('envelope-card');
+
+        const propCrushName = document.getElementById('prop-crush-name');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const proposalHint = document.getElementById('proposal-hint');
+        const propSenderSignoff = document.getElementById('prop-sender-signoff');
+        const btnWhatsappConfirm = document.getElementById('btn-whatsapp-confirm');
+        const btnRestartApp = document.getElementById('btn-restart-app');
+        const audioVisualizer = document.getElementById('audio-visualizer');
+
+        // Global variables for URL State
+        let parsedCrushName = "My Love";
+        let parsedSenderName = "Someone Special";
+        let parsedWhatsapp = "";
+        let parsedCustomMsg = "I promise to love you, support you, and make you laugh every single day. Let's make endless memories together! 🌹";
+
+        // ==============================================
+        // CUSTOM ALERT HELPER (No window.alert allowed)
+        // ==============================================
+        function showNotification(text, iconClass = "fa-solid fa-circle-info", isError = false) {
+            alertText.textContent = text;
+            alertIcon.className = iconClass + " " + (isError ? "text-red-400" : "text-rose-400");
+            customAlert.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            customAlert.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                customAlert.classList.remove('opacity-100', 'translate-y-0');
+                customAlert.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3000);
+        }
+
+        // ==============================================
+        // HEART PARTICLES GENERATION LOGIC
+        // ==============================================
+        function createHeartParticle() {
+            const heart = document.createElement('i');
+            heart.className = 'fa-solid fa-heart heart-particle';
+            
+            // Random horizontal start, scaling and speed multipliers
+            const size = Math.random() * 20 + 10; // 10px to 30px
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.fontSize = `${size}px`;
+            
+            // Random opacity and speed parameter
+            heart.style.opacity = (Math.random() * 0.4 + 0.2).toString();
+            const duration = Math.random() * 10 + 6; // 6s to 16s
+            heart.style.animationDuration = `${duration}s`;
+            
+            // Add custom animation delays so they flow gracefully
+            heart.style.animationDelay = `${Math.random() * -10}s`;
+            
+            heartsContainer.appendChild(heart);
+            
+            // Garbage collect particles that floated away
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Populate initially and continually spin off new particles
+        function initHeartMatrix() {
+            for (let i = 0; i < 20; i++) {
+                createHeartParticle();
+            }
+            setInterval(createHeartParticle, 600);
+        }
+
+        // ==============================================
+        // ENVELOPE OPENING AUDIO SYNTHESIZER
+        // ==============================================
+        // Web Audio synthesized cute tones instead of external static sound files.
+        let audioCtx = null;
+        function playChime(success = false) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                
+                if (success) {
+                    // Play a rich, beautiful romantic major-seventh progression arpeggio
+                    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 659.25, 783.99]; // C major 7th tones
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+                        
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        
+                        gainNode.gain.setValueAtTime(0, now + idx * 0.1);
+                        gainNode.gain.linearRampToValueAtTime(0.12, now + idx * 0.1 + 0.05);
+                        gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.8);
+                        
+                        osc.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        
+                        osc.start(now + idx * 0.1);
+                        osc.stop(now + idx * 0.1 + 0.9);
+                    });
+                } else {
+                    // Quick cute confirmation chime
+                    const notes = [329.63, 440.00, 554.37]; // A major progression
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        
+                        gainNode.gain.setValueAtTime(0, now + idx * 0.08);
+                        gainNode.gain.linearRampToValueAtTime(0.15, now + idx * 0.08 + 0.04);
+                        gainNode.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.5);
+                        
+                        osc.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.6);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio contextual playback blocked by user configuration or browser preference.");
+            }
+        }
+
+        // Play continuous cute romantic chords loop once Yes clicked
+        function startLoveLoop() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                audioVisualizer.classList.remove('hidden');
+                
+                let count = 0;
+                const chords = [
+                    [261.63, 329.63, 392.00, 523.25], // C chord
+                    [349.23, 440.00, 523.25, 698.46], // F chord
+                    [293.66, 349.23, 440.00, 587.33], // Dm chord
+                    [392.00, 493.88, 587.33, 783.99]  // G chord
+                ];
+
+                const loop = () => {
+                    if (successScreen.classList.contains('hidden')) return; // stop if user exits
+                    const now = audioCtx.currentTime;
+                    const chord = chords[count % chords.length];
+                    
+                    chord.forEach((freq) => {
+                        const osc = audioCtx.createOscillator();
+                        const gainNode = audioCtx.createGain();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        
+                        // Ultra soft pads
+                        gainNode.gain.setValueAtTime(0, now);
+                        gainNode.gain.linearRampToValueAtTime(0.04, now + 0.8);
+                        gainNode.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+                        
+                        osc.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        
+                        osc.start(now);
+                        osc.stop(now + 3.0);
+                    });
+                    
+                    count++;
+                    setTimeout(loop, 2500); // Trigger every 2.5 seconds
+                };
+                
+                loop();
+            } catch (err) {
+                console.warn("Unable to trigger romantic synth pad backing melody:", err);
+            }
+        }
+
+        // ==============================================
+        // ROUTER / URL DECODING ENGINE
+        // ==============================================
+        // Checks URL params. If present, launches direct proposal. If empty, launches Creator.
+        function routeApp() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const crushNameParam = urlParams.get('to');
+            const senderNameParam = urlParams.get('from');
+            const whatsappParam = urlParams.get('tel');
+            const customMsgParam = urlParams.get('msg');
+
+            if (crushNameParam || senderNameParam) {
+                // RUNNING SURPRISE PROPOSAL MODE (For the Crush)
+                parsedCrushName = crushNameParam || "My Love";
+                parsedSenderName = senderNameParam || "Someone Special";
+                parsedWhatsapp = whatsappParam || "";
+                if (customMsgParam) {
+                    try {
+                        // Decode base64 to prevent URL character breakage
+                        parsedCustomMsg = atob(customMsgParam);
+                    } catch (e) {
+                        parsedCustomMsg = customMsgParam;
+                    }
+                }
+
+                // Update UI text content
+                envCrushName.textContent = parsedCrushName;
+                propCrushName.textContent = parsedCrushName;
+                envSenderName.textContent = parsedSenderName;
+                if (senderNameParam) {
+                    envSenderBadge.classList.remove('hidden');
+                }
+
+                // Show screen 2 (Envelope Intro)
+                envelopeScreen.classList.remove('hidden');
+                creatorScreen.classList.add('hidden');
+            } else {
+                // RUNNING BUILDER MODE (For the user creating it)
+                creatorScreen.classList.remove('hidden');
+                envelopeScreen.classList.add('hidden');
+            }
+        }
+
+        // ==============================================
+        // PROPOSAL GENERATOR (CREATOR SCREEN)
+        // ==============================================
+        btnGenerateLink.addEventListener('click', () => {
+            const crushVal = inputCrushName.value.trim();
+            const senderVal = inputSenderName.value.trim();
+            const telVal = inputWhatsapp.value.trim().replace(/\s+/g, '');
+            const msgVal = inputCustomMsg.value.trim();
+
+            if (!crushVal) {
+                showNotification("Please enter your crush's name first! 🥺", "fa-solid fa-triangle-exclamation", true);
+                inputCrushName.focus();
+                return;
+            }
+
+            // Encode parameters safely
+            const encodedCrush = encodeURIComponent(crushVal);
+            const encodedSender = senderVal ? encodeURIComponent(senderVal) : '';
+            const encodedTel = telVal ? encodeURIComponent(telVal) : '';
+            const encodedMsg = msgVal ? encodeURIComponent(btoa(msgVal)) : ''; // Base64 safe messaging
+
+            // Build output link
+            const baseUrl = window.location.origin + window.location.pathname;
+            let finalUrl = `${baseUrl}?to=${encodedCrush}`;
+            if (encodedSender) finalUrl += `&from=${encodedSender}`;
+            if (encodedTel) finalUrl += `&tel=${encodedTel}`;
+            if (encodedMsg) finalUrl += `&msg=${encodedMsg}`;
+
+            outputLinkInput.value = finalUrl;
+            outputLinkSection.classList.remove('hidden');
+            
+            // Auto smooth scroll to display link
+            outputLinkSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            showNotification("Your romantic proposal link has been successfully prepared! 🎉", "fa-solid fa-wand-magic-sparkles");
+            playChime(false);
+        });
+
+        // Copy generated link function
+        btnCopyLink.addEventListener('click', () => {
+            outputLinkInput.select();
+            outputLinkInput.setSelectionRange(0, 99999); // Mobile compatibility
+
+            try {
+                // Robust copy fallback for nested iframe restrictions
+                document.execCommand('copy');
+                showNotification("Link copied successfully! Go share it with them! 🚀💞", "fa-solid fa-circle-check");
+                playChime(false);
+            } catch (err) {
+                showNotification("Failed to copy automatically. Please select the text and copy manually.", "fa-solid fa-triangle-exclamation", true);
+            }
+        });
+
+        // Live preview trigger
+        btnPreviewProposal.addEventListener('click', () => {
+            const previewUrl = outputLinkInput.value;
+            if (previewUrl) {
+                window.location.href = previewUrl;
+            }
+        });
+
+        // ==============================================
+        // ENVELOPE CONTROLLERS (SURPRISE SCREEN)
+        // ==============================================
+        function triggerEnvelopeOpen() {
+            playChime(false);
+            
+            // Envelope animation
+            envelopeCard.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                envelopeScreen.classList.add('hidden');
+                proposalScreen.classList.remove('hidden');
+                
+                // Set No button position dynamic parameters cleanly after render
+                resetNoButtonPosition();
+            }, 300);
+        }
+
+        btnOpenEnvelope.addEventListener('click', triggerEnvelopeOpen);
+        envelopeCard.addEventListener('click', (e) => {
+            if (e.target !== btnOpenEnvelope && !btnOpenEnvelope.contains(e.target)) {
+                triggerEnvelopeOpen();
+            }
+        });
+
+
+        // ==============================================
+        // EVASIVE NO-BUTTON LOGIC
+        // ==============================================
+        let hoverCount = 0;
+
+        function resetNoButtonPosition() {
+            btnNo.style.position = "absolute";
+            // Return No button to standard relative coordinates on initial presentation
+            const containerWidth = proposalScreen.clientWidth;
+            btnNo.style.left = `${(containerWidth / 2) + 10}px`;
+            btnNo.style.top = "";
+            btnNo.style.bottom = "1.5rem"; // Lock to container bottom bar safely
+        }
+
+        function dodgeNoButton(event) {
+            // Prevent event defaults if touch-triggered
+            if (event.type === 'touchstart') {
+                event.preventDefault();
+            }
+
+            // Play cute alert sound
+            playChime(false);
+
+            const cardWidth = proposalScreen.clientWidth;
+            const cardHeight = proposalScreen.clientHeight;
+            
+            const btnWidth = btnNo.clientWidth;
+            const btnHeight = btnNo.clientHeight;
+
+            // Generate coordinate bounds avoiding spilling over border edges
+            const padding = 24;
+            const maxLeft = cardWidth - btnWidth - padding;
+            const maxTop = cardHeight - btnHeight - padding;
+
+            // Generate totally random coordinates inside the proposal card bounds
+            const randomLeft = Math.floor(Math.random() * (maxLeft - padding)) + padding;
+            const randomTop = Math.floor(Math.random() * (maxTop - padding * 2)) + padding;
+
+            // Apply style overrides directly
+            btnNo.style.position = "absolute";
+            btnNo.style.left = `${randomLeft}px`;
+            btnNo.style.top = `${randomTop}px`;
+
+            // Change hints & No text dynamically to play with her mind
+            hoverCount++;
+            const randomMsgIndex = Math.floor(Math.random() * RANDOM_NO_TEXTS.length);
+            btnNo.textContent = RANDOM_NO_TEXTS[randomMsgIndex];
+            
+            if (hoverCount > 4) {
+                proposalHint.textContent = "Hahaha! Try clicking the YES button instead! 😜";
+                proposalHint.className = "text-xs text-rose-500 font-bold italic animate-pulse";
+            } else {
+                proposalHint.textContent = "Wait, wrong button! Try clicking Yes! 😉";
+            }
+
+            // Little micro scale pulse for Yes button to make it look even more clickable
+            btnYes.classList.add('scale-110', 'rotate-1');
+            setTimeout(() => {
+                btnYes.classList.remove('scale-110', 'rotate-1');
+            }, 200);
+        }
+
+        // Attach listeners across hover, pointer triggers and Touch interfaces for mobile compatibility
+        btnNo.addEventListener('mouseenter', dodgeNoButton);
+        btnNo.addEventListener('touchstart', dodgeNoButton);
+        btnNo.addEventListener('click', (e) => {
+            // If they somehow managed to click (rare timing condition), bypass it
+            e.preventDefault();
+            dodgeNoButton(e);
+        });
+
+
+        // ==============================================
+        // SUCCESS / CONFIRMATION HANDLING (YES TRIGGERED)
+        // ==============================================
+        btnYes.addEventListener('click', () => {
+            // CONFETTI BURST EXPLOSION!
+            playChime(true);
+            
+            // First explosion
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#f43f5e', '#ec4899', '#f472b6', '#34d399', '#fbbf24']
+            });
+
+            // Heart confetti bursts
+            const heartConfetti = () => {
+                confetti({
+                    particleCount: 40,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff0a54', '#ff477e', '#ff7096']
+                });
+                confetti({
+                    particleCount: 40,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff0a54', '#ff477e', '#ff7096']
+                });
+            };
+            
+            // Multiple intervals for ultimate joy sensation!
+            setTimeout(heartConfetti, 250);
+            setTimeout(heartConfetti, 500);
+            setTimeout(heartConfetti, 800);
+
+            // Hide proposal, render celebration
+            proposalScreen.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+
+            // Insert custom final love note or standard signoff
+            propSenderSignoff.textContent = parsedCustomMsg;
+
+            // Generate WhatsApp confirmation link dynamically
+            const defaultYesMessage = `YES! I love you too, ${parsedSenderName}! I would absolutely love to be your girlfriend! 💖🥰`;
+            const encodedText = encodeURIComponent(defaultYesMessage);
+            
+            if (parsedWhatsapp) {
+                // If number specified, build direct API link
+                btnWhatsappConfirm.href = `https://api.whatsapp.com/send?phone=${parsedWhatsapp}&text=${encodedText}`;
+                btnWhatsappConfirm.classList.remove('hidden');
+            } else {
+                // If no phone number specified, build pre-filled standard mailto/share link or fallback behavior
+                btnWhatsappConfirm.href = `https://api.whatsapp.com/send?text=${encodedText}`;
+            }
+
+            // Start playing synthesized romantic chord loop in the background!
+            startLoveLoop();
+        });
+
+        // Restart flow for another setup link creation
+        btnRestartApp.addEventListener('click', () => {
+            // Strip url params and redirect
+            window.location.href = window.location.origin + window.location.pathname;
+        });
+
+        // Window load initialization
+        window.onload = function() {
+            initHeartMatrix();
+            routeApp();
+        };
+    </script>
+</body>
+</html>
